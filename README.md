@@ -11,6 +11,99 @@
   <img src="assets/app-icon/hicolor/256x256/apps/ai.storyteller.craft-anything.png" width="128" height="128" alt="Craft Anything icon: an engraved raven on a blue tile">
 </p>
 
+## Personal notebook (this fork)
+
+This fork adds **Notebook**, a personal notes app for one person on one computer. It is a separate program in this repository. Craft Anything itself is unchanged.
+
+Notebook keeps notebooks, Markdown notes, tags, search, pins, a trash you can restore from, and file attachments. There is no login. Notes stay in a folder on your computer and are never stored in this git repository.
+
+Ray: the steps below assume you have never used Rust. Take them in order.
+
+### 1. Install Rust
+
+1. Open a web browser and go to [https://rustup.rs](https://rustup.rs).
+2. Download and run the installer for your computer (Windows, Mac, or Linux).
+3. Accept the defaults.
+4. Close the terminal or command window, then open a new one so it can see Rust.
+
+Check that it worked:
+
+```sh
+rustc --version
+```
+
+You should see a version number of **1.97** or newer.
+
+### 2. Extra pieces on Linux only
+
+On Debian or Ubuntu, run:
+
+```sh
+sudo apt-get install build-essential libxkbcommon-dev libxkbcommon-x11-0 libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libgtk-3-dev
+```
+
+Windows and Mac do not need that step.
+
+### 3. Open this project
+
+In a terminal:
+
+```sh
+cd path/to/craft-anything
+```
+
+Use the folder where you cloned or downloaded this repository.
+
+### 4. Start Notebook
+
+```sh
+cargo run --release -p notebook-app
+```
+
+The first run compiles the program. That can take several minutes. Later runs start quickly. A window titled **Notebook** opens.
+
+What you can do in the window:
+
+- **Add** a notebook on the left, then **Rename** or **Delete** it.
+- Click **New note**, type a title and Markdown text. The note saves by itself a moment after you stop typing.
+- Type a tag and click **Add tag**. Click a tag on the left to filter.
+- Use the search box at the top to find words in any note.
+- **Pin** a note to keep it at the top of the list.
+- **Move to trash**, then open **Trash** and **Restore** if you change your mind.
+- **Attach file** to keep a picture or document with the note.
+
+### 5. Where your notes live
+
+| Computer | Folder |
+|---|---|
+| Windows | `%APPDATA%\Notebook` |
+| Mac | `~/Library/Application Support/Notebook` |
+| Linux | `~/.local/share/notebook` |
+
+That folder holds `notebook.sqlite` (the notes) and an `attachments` folder. Back it up like any other personal files. Do not copy it into this repository.
+
+To keep notes in a folder you choose:
+
+```sh
+cargo run --release -p notebook-app -- --data-dir ./notebook-data
+```
+
+`notebook-data` is gitignored.
+
+### Command line (optional)
+
+The same program can run without the window, which is handy for checking that notes saved:
+
+```sh
+cargo run --release -p notebook-app -- notebooks
+cargo run --release -p notebook-app -- notes
+cargo run --release -p notebook-app -- search milk
+```
+
+`cargo run --release -p notebook-app -- --help` lists every command.
+
+---
+
 <h1 align="center">Craft Anything</h1>
 
 <p align="center">

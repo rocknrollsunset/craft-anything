@@ -6,6 +6,12 @@ plans/
 /log/
 corpus/
 /dist/
+# Personal notebook data, if someone points the app at a folder inside the repo.
+notebook-data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
 .DS_Store
 .claude/worktrees/
 # Secrets and local settings (`cargo xtask secrets` refuses them too)
