@@ -19,6 +19,7 @@ mod status;
 const LAYERS: &[(&str, u8)] = &[
     ("craft-anything-evidence", 0),
     ("craft-anything-formats", 0),
+    ("notebook", 0),
     ("craft-anything-disasm", 1),
     ("craft-anything-js", 1),
     ("craft-anything-analysis", 2),
@@ -182,7 +183,7 @@ const APP_LAYER: u8 = 7;
 /// Apps that are user interfaces of their own. The browser viewer can't build on the UI crate
 /// (it pulls in native-only crates), so it draws with egui directly and may use only the
 /// wasm-safe crates.
-const UI_APPS: &[&str] = &["craft-anything", "craft-anything-web"];
+const UI_APPS: &[&str] = &["craft-anything", "craft-anything-web", "notebook-app"];
 const WASM_APPS: &[&str] = &["craft-anything-web"];
 
 fn layers(root: &Path) -> bool {

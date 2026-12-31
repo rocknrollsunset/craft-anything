@@ -1,0 +1,27 @@
+[package]
+name = "notebook-app"
+description = "Personal notebook: notebooks, Markdown notes, tags, search, pins, trash and attachments"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "notebook"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+notebook = { workspace = true }
+craft-anything-platform = { workspace = true }
+chrono = { workspace = true }
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit", "wayland", "x11"] }
+egui = { workspace = true, features = ["default_fonts"] }
+rfd = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+
+[dev-dependencies]
+tempfile = "3"
